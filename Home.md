@@ -1,89 +1,40 @@
-# Shop App Laravel Vue
+# Shop App
 
-[![Build](https://img.shields.io/github/actions/workflow/status/dawidolko/Shop-App-Laravel-Vue/Build.yml?label=build&logo=github)](https://github.com/dawidolko/Shop-App-Laravel-Vue/actions)
-[![License](https://img.shields.io/github/license/dawidolko/Shop-App-Laravel-Vue)](https://github.com/dawidolko/Shop-App-Laravel-Vue/blob/main/LICENSE)
-[![Stars](https://img.shields.io/github/stars/dawidolko/Shop-App-Laravel-Vue?style=social)](https://github.com/dawidolko/Shop-App-Laravel-Vue/stargazers)
+Shop App is a full-stack online store: a Vue 3 storefront in `frontend/` and a Laravel JSON API with Sanctum token authentication in `backend/`. Visitors browse the catalogue by category or brand, search, and open product pages. A signed-in user's basket is stored in the database (`user_product`), so it follows the account across devices. Checkout records shipping, invoice and payment details and turns the basket into purchases listed in the account panel.
 
-## Overview
+The catalogue comes from a seeder with 30 demo products.
 
-A modern full-stack e-commerce application combining Laravel backend with Vue.js frontend. This project delivers a complete online shopping experience with product management, shopping cart, order processing, and real-time updates, showcasing the power of Laravel and Vue.js integration.
+There is no hosted demo; the app runs locally (see [[Getting Started|Getting-Started]]).
 
-### Key Features
+## Features
 
-- 🛍️ **Product Catalog** - Browse and search products
-- 🛒 **Shopping Cart** - Real-time cart updates with Vue.js
-- 💳 **Order Management** - Complete checkout and payment flow
-- 👤 **User Authentication** - Secure login and registration
-- 📊 **Admin Dashboard** - Manage products, orders, and customers
-- 🔍 **Advanced Search** - Filter and sort products
-- 📱 **Responsive Design** - Optimized for all devices
-- ⚡ **SPA Experience** - Fast, seamless navigation
+- Catalogue, categories, brands per category, product pages, search endpoint
+- Registration, login, logout and account update with Sanctum tokens
+- Database-backed basket: add, change quantity, remove, buy (with a stock check)
+- Checkout that stores shipping, invoice and payment details
+- Purchase history in the account panel
+- Newsletter and contact forms that write to their own tables
+- Views for about, help, support, settings and a 404 page; guarded routes for settings, panel and checkout
+- An accessibility panel on every page (text size, contrast, font, motion)
 
-## Technology Stack
+## Tech stack
 
-- **Laravel** - Backend PHP framework
-- **Vue.js** - Frontend JavaScript framework
-- **MySQL** - Database management
-- **Vuex** - State management
-- **Vue Router** - Client-side routing
-- **Axios** - HTTP client
-- **Bootstrap/Tailwind** - UI styling
+| Part | Technology |
+| --- | --- |
+| Backend | PHP ^8.2, Laravel ^12.0 (lockfile: 12.x), laravel/sanctum ^4.0 |
+| Database | MySQL (`shop_app`) |
+| Frontend | Vue 3, Vue Router 4, Pinia 2, Vite 5 |
+| Styles | W3.CSS (`index.html`), per-view CSS, Sass; Tailwind CSS, PostCSS and Autoprefixer are dev dependencies |
+| Local stack | Docker Compose (MySQL 8.0, backend, frontend, phpMyAdmin) |
 
-## Project Structure
+## Pages
 
-```
-Shop-App-Laravel-Vue/
-├── app/
-│   ├── Http/
-│   ├── Models/
-│   └── Services/
-├── resources/
-│   ├── js/
-│   │   ├── components/
-│   │   ├── views/
-│   │   └── store/
-│   └── views/
-├── database/
-├── routes/
-└── README.md
-```
-
-## Quick Start
-
-```bash
-# Clone repository
-git clone https://github.com/dawidolko/Shop-App-Laravel-Vue.git
-
-# Navigate to project
-cd Shop-App-Laravel-Vue
-
-# Install PHP dependencies
-composer install
-
-# Install JavaScript dependencies
-npm install
-
-# Copy environment file
-cp .env.example .env
-
-# Generate application key
-php artisan key:generate
-
-# Run migrations
-php artisan migrate
-
-# Compile assets
-npm run dev
-
-# Start development server
-php artisan serve
-```
-
-## Author
-
-**Dawid Olko**
-- GitHub: https://github.com/dawidolko
+- [[Getting Started|Getting-Started]]
+- [[Architecture]]
+- [[Deployment]]
+- [[FAQ]]
+- [[Support]]
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+Application code: MIT, see [LICENSE](https://github.com/dawidolko/Shop-App-Laravel-Vue/blob/main/LICENSE). Product images are demo data or generated placeholders, see [CREDITS.md](https://github.com/dawidolko/Shop-App-Laravel-Vue/blob/main/CREDITS.md).

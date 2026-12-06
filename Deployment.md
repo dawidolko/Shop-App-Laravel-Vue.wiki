@@ -1,0 +1,31 @@
+# Deployment
+
+There is no CI workflow or hosting config in the repository (`.github/` holds only issue templates and `FUNDING.yml`). The app runs locally only.
+
+## Local Docker stack
+
+[`.tools/docker/docker-compose.yml`](https://github.com/dawidolko/Shop-App-Laravel-Vue/blob/main/.tools/docker/docker-compose.yml):
+
+| Service | Image / build | Host port |
+| --- | --- | --- |
+| `mysql` | mysql:8.0 | 3307 |
+| `backend` | `Dockerfile.backend` | 8000 |
+| `frontend` | `Dockerfile.frontend`, runs `npm run dev -- --host 0.0.0.0` | 5173 |
+| `phpmyadmin` | phpmyadmin:latest | 8080 |
+
+[`backend-entrypoint.sh`](https://github.com/dawidolko/Shop-App-Laravel-Vue/blob/main/.tools/docker/backend-entrypoint.sh) creates `.env` from `.env.example` if missing, runs `composer install`, `key:generate`, `storage:link`, then `php artisan migrate:fresh --seed --force`, and copies product images into the storage volume. Scripts: `start.sh` / `start.bat`, `stop.sh` / `stop.bat`, `test.sh`, and a [`Makefile`](https://github.com/dawidolko/Shop-App-Laravel-Vue/blob/main/.tools/docker/Makefile) (`up`, `down`, `logs`, `migrate`, `seed`, `fresh`, `test`, `backup`, `restore` and more). Notes in [`.tools/docker/README.md`](https://github.com/dawidolko/Shop-App-Laravel-Vue/blob/main/.tools/docker/README.md) and [`MANUAL.md`](https://github.com/dawidolko/Shop-App-Laravel-Vue/blob/main/.tools/docker/MANUAL.md).
+
+## Environment variables
+
+From [`backend/.env.example`](https://github.com/dawidolko/Shop-App-Laravel-Vue/blob/main/backend/.env.example) (standard Laravel set):
+
+| Name | Purpose |
+| --- | --- |
+| `APP_NAME`, `APP_ENV`, `APP_KEY`, `APP_DEBUG`, `APP_URL`, `APP_TIMEZONE` | Application basics |
+| `APP_LOCALE`, `APP_FALLBACK_LOCALE`, `APP_FAKER_LOCALE` | Locale |
+| `APP_MAINTENANCE_DRIVER`, `APP_MAINTENANCE_STORE`, `BCRYPT_ROUNDS` | Maintenance mode, hashing cost |
+| `LOG_CHANNEL`, `LOG_STACK`, `LOG_DEPRECATIONS_CHANNEL`, `LOG_LEVEL` | Logging |
+| `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | MySQL connection (`shop_app`) |
+| `SESSION_*`, `CACHE_STORE`, `CACHE_PREFIX`, `BROADCAST_CONNECTION`, `FILESYSTEM_DISK`, `QUEUE_CONNECTION` | Laravel drivers |
+| `MEMCACHED_HOST`, `REDIS_*`, `MAIL_*`, `AWS_*` | Optional services (not used by the app code) |
+| `VITE_APP_NAME` | App name for Vite |
