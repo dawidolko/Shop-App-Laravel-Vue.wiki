@@ -30,4 +30,4 @@ Locally: API 8000, Vite 5173. Docker: frontend 5173, backend 8000, phpMyAdmin 80
 
 ### Which Laravel version is it?
 
-`composer.json` requires `laravel/framework ^12.0` and the lockfile resolves to 12.x. The README says Laravel 11.
+`composer.json` requires `laravel/framework ^12.0` and the lockfile resolves to 12.x.
