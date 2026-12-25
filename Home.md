@@ -1,5 +1,7 @@
 # Shop App
 
+![Shop App: a picture of the project above a band with its logo, its name and dawidolko.pl](https://raw.githubusercontent.com/wiki/dawidolko/Shop-App-Laravel-Vue/images/banner.jpg)
+
 Shop App is a full-stack online store: a Vue 3 storefront in `frontend/` and a Laravel JSON API with Sanctum token authentication in `backend/`. Visitors browse the catalogue by category or brand, search, and open product pages. A signed-in user's basket is stored in the database (`user_product`), so it follows the account across devices. Checkout records shipping, invoice and payment details and turns the basket into purchases listed in the account panel.
 
 The catalogue comes from a seeder with 30 demo products.

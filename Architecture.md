@@ -53,6 +53,8 @@ erDiagram
     USERS ||--o{ CONTACTS : sends
 ```
 
+![Entity relationship diagram of the shop_app database](https://raw.githubusercontent.com/dawidolko/Shop-App-Laravel-Vue/main/database/ERD.png)
+
 ## Data flow
 
 ```mermaid
