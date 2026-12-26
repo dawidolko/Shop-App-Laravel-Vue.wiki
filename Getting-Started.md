@@ -1,6 +1,6 @@
 # Getting Started
 
-## Option A: Docker (works as is)
+## Option A: Docker
 
 ```bash
 git clone https://github.com/dawidolko/Shop-App-Laravel-Vue.git
@@ -35,12 +35,12 @@ php artisan serve               # http://127.0.0.1:8000
 
 ### Frontend
 
-Before starting the dev server outside Docker, change the proxy target in `frontend/vite.config.js` from `http://backend:80` to `http://127.0.0.1:8000` (see [[FAQ]]).
+Outside Docker tell Vite where the API runs with `VITE_API_TARGET`; the default is the name it has in the Docker network.
 
 ```bash
 cd ../frontend
 npm install
-npm run dev                     # http://localhost:5173
+VITE_API_TARGET=http://127.0.0.1:8000 npm run dev      # http://localhost:5173
 ```
 
 | Command | Script |
@@ -48,6 +48,7 @@ npm run dev                     # http://localhost:5173
 | `npm run dev` / `npm start` | `vite` |
 | `npm run build` | `vite build` |
 | `npm run preview` | `vite preview` |
+| `npm test` | `node --test tests/*.test.js` |
 
 ## Tests
 
@@ -56,4 +57,4 @@ cd backend
 php artisan test
 ```
 
-Only the default Laravel example tests are present.
+The tests cover the catalogue, the cart, orders, accounts and the demo. `npm test` in `frontend/` checks the rules of the filters, the labels and the delivery.

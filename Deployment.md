@@ -1,6 +1,12 @@
 # Deployment
 
-There is no CI workflow or hosting config in the repository (`.github/` holds only issue templates and `FUNDING.yml`). The app runs locally only.
+## The public demo
+
+[shop.dawidolko.pl](https://shop.dawidolko.pl) runs from the folder [`deploy/`](https://github.com/dawidolko/Shop-App-Laravel-Vue/tree/main/deploy): one container of at most 160 MB with nginx, PHP-FPM and one SQLite file. The file starts over with the 30 products at every start and every night at 02:00 UTC, so there is nothing to back up. `release.sh` builds a commit, starts it, checks two pages and goes back when they do not answer. The steps are in [`deploy/README.md`](https://github.com/dawidolko/Shop-App-Laravel-Vue/blob/main/deploy/README.md).
+
+A visitor who orders becomes a guest on the way. The checkout there has the way of delivery and one button, without a field for personal data; registration, the newsletter and the contact form are off.
+
+There is no CI workflow in the repository.
 
 ## Local Docker stack
 
@@ -29,3 +35,6 @@ From [`backend/.env.example`](https://github.com/dawidolko/Shop-App-Laravel-Vue/
 | `SESSION_*`, `CACHE_STORE`, `CACHE_PREFIX`, `BROADCAST_CONNECTION`, `FILESYSTEM_DISK`, `QUEUE_CONNECTION` | Laravel drivers |
 | `MEMCACHED_HOST`, `REDIS_*`, `MAIL_*`, `AWS_*` | Optional services (not used by the app code) |
 | `VITE_APP_NAME` | App name for Vite |
+| `DEMO_MODE`, `DEMO_INDEX` | The public demo |
+
+The front end reads `VITE_API_TARGET` (the API in development), `VITE_API_URL` (the API of a build on another host) and `VITE_DEMO` (the build of the public demo).
